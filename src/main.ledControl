@@ -1,0 +1,33 @@
+#include <Arduino.h>
+#include <WiFi.h>
+
+const char* ssid = "Wesfi";
+const char* password = "";
+
+const int LED_PIN = 2;
+
+void setup() {
+    Serial.begin(115200);
+    pinMode(LED_PIN, OUTPUT);
+
+    Serial.println("Membuat WiFi Access Point...");
+    WiFi.softAP(ssid, password);
+
+    Serial.print("AP IP Address: ");
+    Serial.println(WiFi.softAPIP());
+}
+
+void loop() {
+    int clients = WiFi.softAPgetStationNum();
+
+    if (clients > 0) {
+        digitalWrite(LED_PIN, HIGH);
+        Serial.print("Client connected: ");
+        Serial.println(clients);
+    } else {
+        digitalWrite(LED_PIN, LOW);
+        Serial.println("No clients connected");
+    }
+
+    delay(1000);
+}
